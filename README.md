@@ -1,6 +1,8 @@
 # delta-vm
 
-Content-addressed, time-traveling WebAssembly engine for parallel agent branches. One live Wasmtime instance runs a real guest. Snapshots hash its linear memory into 4KB pages, store those pages in a BLAKE3 content-addressed store, and hand back an immutable state hash. Forks are logical handles that share those pages. Restores copy only the pages whose hashes differ.
+A native Rust Wasmtime sandbox that forks 100 branches in 45µs, with real BLAKE3 content-addressed deduplication and a 1-page delta restore.
+
+One live Wasmtime instance runs a real guest. Snapshots hash its linear memory into 4KB pages and store them in a content-addressed page map. Forks are logical handles, so 100 branches of the 16MB guest stay near 101 physical pages instead of 1.6GB. Restore compares page hashes and copies only the pages that differ. On the recorded Windows x64 bench, `fork_latency_us` was 45, `physical_dedup_ram_bytes` was 413696, and `pages_written_on_last_restore` was 1.
 
 ## Layout
 
