@@ -1,0 +1,28 @@
+[package]
+name = "delta-vm"
+version = "0.1.0"
+edition = "2021"
+description = "Content-addressed, time-traveling WebAssembly execution engine"
+license = "MIT"
+
+[lib]
+name = "delta_vm"
+path = "src/lib.rs"
+
+[[bin]]
+name = "delta-vm"
+path = "src/main.rs"
+
+[lints.rust]
+warnings = "deny"
+
+[dependencies]
+blake3 = "1"
+clap = { version = "4", features = ["derive"] }
+serde = { version = "1", features = ["derive"] }
+wasmtime = "51"
+wat = "1"
+
+[profile.release]
+lto = false
+codegen-units = 16
